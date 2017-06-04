@@ -26,9 +26,9 @@
 
 ### Referências
 
-[Um estudo sobre o desenvolvimento baseado em componentes](http://www.pucrs.br/facin-prov/wp-content/uploads/sites/19/2016/03/tr026.pdf)
+[1] [Um estudo sobre o desenvolvimento baseado em componentes](http://www.pucrs.br/facin-prov/wp-content/uploads/sites/19/2016/03/tr026.pdf)
 
-[Object-oriented application frameworks](http://dl.acm.org/citation.cfm?doid=262793.262798)
+[2] [Object-oriented application frameworks](http://dl.acm.org/citation.cfm?doid=262793.262798)
 
 
 
