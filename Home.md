@@ -10,6 +10,20 @@
 |Lucas Couto||
 |Phelipe Wener||
 
+----
+
+### Cronograma
+
+|Atividade|Entrega|
+|:-|:-:|
+|[US01 - Arquitetura](https://github.com/DAS-2017-1-Grupo1/estudo-framework/issues/1)|10/06/2017|
+|[US02 - Modelo de Componentes](https://github.com/DAS-2017-1-Grupo1/estudo-framework/issues/2)|10/06/2017|
+|[US03 - Modo de Comunicação](https://github.com/DAS-2017-1-Grupo1/estudo-framework/issues/3)|10/06/2017|
+|[US04 - Extensão do Framework](https://github.com/DAS-2017-1-Grupo1/estudo-framework/issues/4)|10/06/2017|
+|Apresentação (Slides)|13/06/2017|
+
+----
+
 ### Referências
 
 [Um estudo sobre o desenvolvimento baseado em componentes](http://www.pucrs.br/facin-prov/wp-content/uploads/sites/19/2016/03/tr026.pdf)
