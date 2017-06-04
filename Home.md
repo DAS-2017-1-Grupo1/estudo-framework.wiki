@@ -7,7 +7,7 @@
 |Jonathan Moraes||
 |Jonathan Rufino|10/0107826|
 |Laércio Silva||
-|Lucas Couto||
+|Lucas Couto|10/0112048|
 |Phelipe Wener||
 
 ----
