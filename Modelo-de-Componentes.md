@@ -1,12 +1,6 @@
 # 1. Core Components
 
-O Spring MVC define alguns componentes principais, chamados de "Core Components". São eles:
-* Dispatcher Servlet
-* Handler Mapping
-* Controller
-* ModelView
-* View
-* ViewResolver
+O Spring MVC define os seguintes componentes principais, chamados de "Core Components".
 
 ![Principais Componentes do Spring MVC](resources/core_components.jpg)
 > **Figura 1** - Core Components do Spring MVC.
