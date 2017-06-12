@@ -76,10 +76,23 @@ Todos os módulos descritos anteriormente são definidos pela `WebApplicationCon
 ![Contexto raíz único no Spring Web MVC Framework](resources/spring_webmvc_rootcontexthierarchy.png)
 > **Figura 4** - Contexto raíz único no Spring *Web* MVC *Framework*.
 
-### 2.2.1. *Frozen-Spots*
+### 2.2.1. _Frozen_-_Spots_ e _Hot_-_Spots_
 
-> Rufino
+**Melhorar**
+> Tendo em vista que um _framework_ consiste em uma abstração, de forma  genérica, que visa solucionar uma mesma família de problemas, se faz necessário que este possua pontos de extensão. Esses pontos são responsáveis por dar ao _framework_ a capacidade de atender necessidades específicas para cada contexto, mesmo que, como citado anteriormente, estes sejam provenientes de uma mesma família de problemas.
 
-### 2.2.2. *Hot-Spots*
+![Frozen-Spots e Hot-Spots do Spring Web MVC Framework](http://terasolunaorg.github.io/guideline/1.0.1.RELEASE/en/_images/RequestLifecycle.png)
+> **Figura 5** - _Frozen_-_Spots_ e _Hot_-_Spots_ do Spring Web MVC Framework
 
-> Rufino
+1. **DispatcherServlet** receives the request.
+1. **DispatcherServlet** dispatches the task of selecting an appropriate controller to HandlerMapping. HandlerMapping selects the controller which is mapped to the incoming request URL and returns the (selected Handler) and Controller to DispatcherServlet.
+1. **DispatcherServlet** dispatches the task of executing of business logic of Controller to HandlerAdapter.
+1. **HandlerAdapter** calls the business logic process of Controller.
+1. **Controller** executes the business logic, sets the processing result in Model and returns the logical name of view to HandlerAdapter.
+1. **DispatcherServlet** dispatches the task of resolving the View corresponding to the View name to ViewResolver. ViewResolver returns the View mapped to View name.
+1. **DispatcherServlet** dispatches the rendering process to returned View.
+1. **View** renders Model data and returns the response.
+
+### 2.2.1.1 *Frozen-Spots*
+
+### 2.2.1.2 *Hot-Spots*
