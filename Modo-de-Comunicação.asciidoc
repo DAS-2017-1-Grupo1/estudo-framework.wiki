@@ -33,3 +33,6 @@ image::https://image.ibb.co/mJq2na/messagechanel.jpg[Message Channe]
 
 * Exposing framework components as MBeans
 * Adapters to obtain attributes from MBeans, invoke operations, send/receive notifications
+
+== Referências
+* http://docs.spring.io/spring-integration/reference/html/overview.html
