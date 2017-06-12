@@ -5,10 +5,10 @@
 No framework Spring existe um módulo chamado "Spring Integration" na qual faz integração entre sistemas. O Spring Integration usa paradigma de mensagem, ou paradigma orientado a serviço, uma arquitetura centrada em mensagem.
 
 No módulo Spring Integration, uma Mensagem é uma cápsula genérica para qualquer objeto Java combinado com metadados usados ​​pela estrutura enquanto manipula esse objeto.
-https://image.ibb.co/e88YtF/message.jpg[Message Structure]
+image::https://image.ibb.co/e88YtF/message.jpg[Message Structure]
 
 === Meios de comunicação
-https://image.ibb.co/mJq2na/messagechanel.jpg[Message Channe]
+image::https://image.ibb.co/mJq2na/messagechanel.jpg[Message Channe]
 ==== Implementação nos padrão das maioria das empresas
 
 * Endpoint
