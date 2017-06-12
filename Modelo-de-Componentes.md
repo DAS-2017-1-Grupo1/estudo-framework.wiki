@@ -8,7 +8,7 @@ O Spring MVC define alguns componentes principais, chamados de "Core Components"
 * View
 * ViewResolver
 
-![Componentes Principais do Spring MVC](https://drive.google.com/file/d/0Bwq-r6fIocgybzVKZERDeXNGVVE/view?usp=sharing) 
+![Principais Componentes do Spring MVC](modelo_componentes_imagens/modelo.jpg)
 
 ### 2.2.1. 
 
