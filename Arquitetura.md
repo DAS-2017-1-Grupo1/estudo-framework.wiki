@@ -89,11 +89,6 @@ A imagem abaixo apresenta os Hot-Spots e Frozen-Spots do Spring Web MVC Framewor
 ![Frozen-Spots e Hot-Spots do Spring Web MVC Framework](http://terasolunaorg.github.io/guideline/1.0.1.RELEASE/en/_images/RequestLifecycle.png)
 > **Figura 5** - _Frozen_-_Spots_ e _Hot_-_Spots_ do Spring Web MVC Framework
 
-Legenda:
-* Azul: Frozen-Spots
-* Roxo: Hot-Spots
-* Verde: Misto entre Frozen-Spot e Hot-Spot
-
 ### 2.2.1.1 *Frozen-Spots*
 
 * Dispatcher Servlet
