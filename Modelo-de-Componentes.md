@@ -166,6 +166,51 @@ Essa controller não requer o uso de uma classe, enviando uma requisição diret
 </bean>
 ```
 
+## 4.3. MultiActionController
+
+O _MultiActionController_ é usado para agrupar ações relacionadas em um único controller.
+
+```Java
+public class CustomerController extends MultiActionController{
+
+	public ModelAndView add(HttpServletRequest request,
+		HttpServletResponse response) throws Exception {
+
+		return new ModelAndView("CustomerPage", "msg","add() method");
+
+	}
+
+	public ModelAndView delete(HttpServletRequest request,
+		HttpServletResponse response) throws Exception {
+
+		return new ModelAndView("CustomerPage", "msg","delete() method");
+
+	}
+
+	public ModelAndView update(HttpServletRequest request,
+		HttpServletResponse response) throws Exception {
+
+		return new ModelAndView("CustomerPage", "msg","update() method");
+
+	}
+
+	public ModelAndView list(HttpServletRequest request,
+		HttpServletResponse response) throws Exception {
+
+		return new ModelAndView("CustomerPage", "msg","list() method");
+
+	}
+
+}
+```
+```
+CustomerController –> /customer/*
+/customer/add.htm –> add()
+/customer/delete.htm –> delete()
+/customer/update.htm –> update()
+/customer/list.htm –> list()
+```
+
 # 5. ModelAndView
 ModelAndView são objetos retornardos para o _Dispatcher Servlet_ por uma controller. Essa classe é um container que carrega informações da View e da Model. O objeto Model representa algum pedaço de informação que pode ser usado pela View para renderizar para o usuário. 
 
