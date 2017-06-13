@@ -38,7 +38,7 @@ Componentes que implementam a interface HandlerMapping são responsáveis por de
 ![Handler Mappings](resources/handler_mappings.png)
 > **Figura 2** - Handler Mappings.
 
-# 3.1. SimpleUrlHandlerMapping
+## 3.1. SimpleUrlHandlerMapping
 Esse componente permite um mapeamento direto e declarativo entre objetos bean e URLs ou entre nomes bean e URLs. Segue um exemplo de um mapeamento entre as requisições “/simpleUrlWelcome” e “/*/simpleUrlWelcome” para um bean "welcome".
 
 ```Java
@@ -90,7 +90,7 @@ Uma alternativa relação ao XML seria:
 </bean>
 ```
 
-# 3.2. BeanNameUrlHandlerMapping
+## 3.2. BeanNameUrlHandlerMapping
 
 Esse componente é a implementação default do HandlerMapping. Ele mapeia URLs requisitadas para beans com o mesmo nome. Por exemplo, um URL "/foo" é mapeado para um bean chamado "/foo". Segue um exemplo com uma URL "/beanNameUrl":
 
@@ -127,6 +127,26 @@ ModelAndView são objetos retornardos para o _Dispatcher Servlet_ por uma contro
  
 
 # 6. View Resolvers
+Geralmente, as controllers retornam para o _DispatcherServlet_ dentro objeto ModelAndView uma string (_Logical View_) representando o objeto real da view (_Physical View Logical_). Esse mapeamento entre o _Logical View_ e o _Physical View Location_ é realizado pelos componentes do tipo _ViewResolver_. Isso posibilita renderizar models no browser sem amarrar a implementação a uma tecnologia de view específica. Alguns dos componentes definidos pelo framework, são explicados a seguir.
+
+## 6.1. InternalResourceViewResolver
+Esse componente adiciona as propriedades _prefix_ e _suffix_ à string retornada pela ModelView da controller para retonar a view real.
+
+```XML
+<bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver" >
+    <property name="prefix">
+       <value>/WEB-INF/jsp/</value>
+    </property>
+    <property name="suffix">
+       <value>.jsp</value>
+    </property>
+</bean> 
+```
+
+## 6.2. ResourceBundleViewRsolver
+
+## 6.3. XMLViewResolver
+
 ![View resolvers](resources/view_resolvers.png)
 > **Figura 4** - View resolvers.
 
