@@ -29,7 +29,12 @@ Segue um exemplo do arquivo _web.xml_ para invocar o Servlet:
 
 </web-app>
 
-# 3. Controllers
+# 3. Handler Mappings
+![Handler Mappings](resources/handler_mappings.png)
+> **Figura 2** - Handler Mappings.
+
+
+# 4. Controllers
 
 Controllers são componentes chamados pelo _Dispatcher Servlet_ para executar alguma lógica de negócio. O Spring MVC provê uma variedade de componentes controllers, cada qual para um propósito específico. Todos eles implementam a interface Controller.
 
