@@ -38,7 +38,7 @@ Componentes que implementam a interface HandlerMapping são responsáveis por de
 ![Handler Mappings](resources/handler_mappings.png)
 > **Figura 2** - Handler Mappings.
 
-# 3.1. SimpleUrlHandlerMapping
+## 3.1. SimpleUrlHandlerMapping
 Esse componente permite um mapeamento direto e declarativo entre objetos bean e URLs ou entre nomes bean e URLs. Segue um exemplo de um mapeamento entre as requisições “/simpleUrlWelcome” e “/*/simpleUrlWelcome” para um bean "welcome".
 
 ```Java
@@ -90,7 +90,7 @@ Uma alternativa relação ao XML seria:
 </bean>
 ```
 
-# 3.2. BeanNameUrlHandlerMapping
+## 3.2. BeanNameUrlHandlerMapping
 
 Esse componente é a implementação default do HandlerMapping. Ele mapeia URLs requisitadas para beans com o mesmo nome. Por exemplo, um URL "/foo" é mapeado para um bean chamado "/foo". Segue um exemplo com uma URL "/beanNameUrl":
 
@@ -116,10 +116,100 @@ public class BeanNameUrlHandlerMappingConfig {
 
 # 4. Controllers
 
-Controllers são componentes chamados pelo _Dispatcher Servlet_ para executar alguma lógica de negócio. O Spring MVC provê uma variedade de componentes controllers, cada qual para um propósito específico. Todos eles implementam a interface Controller.
+Controllers são componentes chamados pelo _Dispatcher Servlet_ para executar alguma lógica de negócio. O Spring MVC provê uma variedade de componentes controllers, cada qual para um propósito específico. Todos eles implementam a interface Controller. Segue alguns exemplos de componentes controller.
 
 ![Componentes Controller](resources/controller_components.png)
 > **Figura 3** - Controller components.
+
+## 4.1. AbstractController
+
+Todos os componentes do tipo controller herdam de _AbstractController_. O programador pode extender essa classe e implementar a sua própria controller a partir do zero. Isso pode ser feito para simplesmente retornar um recurso para o cliente, sem verificar os parâmetros da requisição.
+
+```Java
+public class ABSController extends AbstractController { 
+  
+ @Override
+protected ModelAndView handleRequestInternal(HttpServletRequest request,
+ HttpServletResponse response) throws Exception {
+
+  String Mess = "Abstract Controller Test"; 
+  ModelAndView modelAndView = new ModelAndView("abscontroller"); //buscar pela view "abscontroller"
+  modelAndView.addObject("message", Mess);//adicionar o valor de Mess ao atributo "message" definido na view
+  return modelAndView;
+  }
+}
+```
+
+## 4.2. ParameterizableViewController
+Essa controller não requer o uso de uma classe, enviando uma requisição diretamente para uma view. Basta declarar um bean _ParameterizableViewController_ e especificar o nome da view através da propriedade _viewName_.
+
+```XML
+<bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+    <property name="mappings">
+        <props>
+            <prop key="/welcome.htm">welcomeController</prop>
+        </props>
+    </property>
+</bean>
+
+<bean name="welcomeController" class="org.springframework.web.servlet.mvc.ParameterizableViewController">
+    <property name="viewName" value="WelcomePage" />
+</bean>
+
+<bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver" >
+    <property name="prefix">
+        <value>/WEB-INF/pages/</value>
+    </property>
+    <property name="suffix">
+        <value>.jsp</value>
+    </property>
+</bean>
+```
+
+## 4.3. MultiActionController
+
+O _MultiActionController_ é usado para agrupar ações relacionadas em um único controller.
+
+```Java
+public class CustomerController extends MultiActionController{
+
+	public ModelAndView add(HttpServletRequest request,
+		HttpServletResponse response) throws Exception {
+
+		return new ModelAndView("CustomerPage", "msg","add() method");
+
+	}
+
+	public ModelAndView delete(HttpServletRequest request,
+		HttpServletResponse response) throws Exception {
+
+		return new ModelAndView("CustomerPage", "msg","delete() method");
+
+	}
+
+	public ModelAndView update(HttpServletRequest request,
+		HttpServletResponse response) throws Exception {
+
+		return new ModelAndView("CustomerPage", "msg","update() method");
+
+	}
+
+	public ModelAndView list(HttpServletRequest request,
+		HttpServletResponse response) throws Exception {
+
+		return new ModelAndView("CustomerPage", "msg","list() method");
+
+	}
+
+}
+```
+```
+CustomerController –> /customer/*
+/customer/add.htm –> add()
+/customer/delete.htm –> delete()
+/customer/update.htm –> update()
+/customer/list.htm –> list()
+```
 
 # 5. ModelAndView
 ModelAndView são objetos retornardos para o _Dispatcher Servlet_ por uma controller. Essa classe é um container que carrega informações da View e da Model. O objeto Model representa algum pedaço de informação que pode ser usado pela View para renderizar para o usuário. 
@@ -127,6 +217,40 @@ ModelAndView são objetos retornardos para o _Dispatcher Servlet_ por uma contro
  
 
 # 6. View Resolvers
+Geralmente, as controllers retornam para o _DispatcherServlet_ dentro objeto ModelAndView uma string (_Logical View_) representando o objeto real da view (_Physical View Logical_). Esse mapeamento entre o _Logical View_ e o _Physical View Location_ é realizado pelos componentes do tipo _ViewResolver_. Isso posibilita renderizar models no browser sem amarrar a implementação a uma tecnologia de view específica. Alguns dos componentes definidos pelo framework, são explicados a seguir.
+
 ![View resolvers](resources/view_resolvers.png)
 > **Figura 4** - View resolvers.
+
+## 6.1. InternalResourceViewResolver
+Esse componente adiciona as propriedades _prefix_ e _suffix_ à string retornada pela ModelView da controller para retonar a view real.
+
+```Java
+@Bean
+public ViewResolver internalResourceViewResolver() {
+    InternalResourceViewResolver bean = new InternalResourceViewResolver();
+    bean.setViewClass(JstlView.class);
+    bean.setPrefix("/WEB-INF/view/");
+    bean.setSuffix(".jsp");
+    return bean;
+}
+```
+
+```XML
+<bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver" >
+    <property name="prefix">
+       <value>/WEB-INF/jsp/</value>
+    </property>
+    <property name="suffix">
+       <value>.jsp</value>
+    </property>
+</bean> 
+```
+
+## 6.2. ResourceBundleViewRsolver
+
+## 6.3. XMLViewResolver
+
+
+# Referências
 
