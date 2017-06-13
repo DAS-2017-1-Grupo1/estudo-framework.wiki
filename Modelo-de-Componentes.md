@@ -61,7 +61,8 @@ public class SimpleUrlHandlerMappingConfig {
 
 Na configuração XML:
 
-`<bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+`
+<bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
     <property name="mappings">
         <value>
             /simpleUrlWelcome=welcome
@@ -69,7 +70,8 @@ Na configuração XML:
         </value>
     </property>
 </bean>
-<bean id="welcome" class="com.baeldung.WelcomeController" />`
+<bean id="welcome" class="com.baeldung.WelcomeController" />
+`
 
 
 
