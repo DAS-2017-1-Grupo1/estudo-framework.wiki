@@ -11,6 +11,7 @@ Qualquer que seja a requisição do cliente (URL) ele intercepta antes de passar
 
 Segue um exemplo do arquivo _web.xml_ para invocar o Servlet:
 
+```XML
 <?xml version='1.0' encoding='UTF-8'?>
     <web-app version='2.4'>
 
@@ -28,16 +29,104 @@ Segue um exemplo do arquivo _web.xml_ para invocar o Servlet:
     </servlet-mapping>
 
 </web-app>
+```
 
 # 3. Handler Mappings
+
+Componentes que implementam a interface HandlerMapping são responsáveis por definir um mapeamento entre as requisições do cliente e os objetos _handler_. Esse objetos, por sua vez, redirecionam para uma controller. A interface pode ser implementada por desenvolvedores para prover estratégias de mapeamento customizadas. Alguns dos componentes definidos pelo framework, são descritos a seguir.
+
 ![Handler Mappings](resources/handler_mappings.png)
 > **Figura 2** - Handler Mappings.
 
+# 3.1. SimpleUrlHandlerMapping
+Esse componente permite um mapeamento direto e declarativo entre objetos bean e URLs ou entre nomes bean e URLs. Segue um exemplo de um mapeamento entre as requisições “/simpleUrlWelcome” e “/*/simpleUrlWelcome” para um bean "welcome".
+
+```Java
+@Configuration
+public class SimpleUrlHandlerMappingConfig {
+ 
+    @Bean
+    public SimpleUrlHandlerMapping simpleUrlHandlerMapping() {
+        SimpleUrlHandlerMapping simpleUrlHandlerMapping
+          = new SimpleUrlHandlerMapping();
+         
+        Map<String, Object> urlMap = new HashMap<>();
+        urlMap.put("/simpleUrlWelcome", welcome());
+        simpleUrlHandlerMapping.setUrlMap(urlMap);
+         
+        return simpleUrlHandlerMapping;
+    }
+ 
+    @Bean
+    public WelcomeController welcome() {
+        return new WelcomeController();
+    }
+}
+```
+
+Na configuração XML:
+
+```XML
+<bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+    <property name="mappings">
+        <value>
+            /simpleUrlWelcome=welcome
+            /*/simpleUrlWelcome=welcome
+        </value>
+    </property>
+</bean>
+<bean id="welcome" class="com.baeldung.WelcomeController" />
+```
+Uma alternativa relação ao XML seria:
+
+```XML
+<bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+    <property name="mappings">
+        <props>
+            <prop key="/simpleUrlWelcome">welcome</prop>
+            <prop key="/*/simpleUrlWelcome">welcome</prop>
+        </props>
+    </property>
+</bean>
+```
+
+# 3.2. BeanNameUrlHandlerMapping
+
+Esse componente é a implementação default do HandlerMapping. Ele mapeia URLs requisitadas para beans com o mesmo nome. Por exemplo, um URL "/foo" é mapeado para um bean chamado "/foo". Segue um exemplo com uma URL "/beanNameUrl":
+
+```Java
+@Configuration
+public class BeanNameUrlHandlerMappingConfig {
+    @Bean
+    BeanNameUrlHandlerMapping beanNameUrlHandlerMapping() {
+        return new BeanNameUrlHandlerMapping();
+    }
+ 
+    @Bean("/beanNameUrl")
+    public WelcomeController welcome() {
+        return new WelcomeController();
+    }
+}
+```
+
+```XML
+<bean class="org.springframework.web.servlet.handler.BeanNameUrlHandlerMapping" />
+<bean name="/beanNameUrl" class="com.baeldung.WelcomeController" />
+```
 
 # 4. Controllers
 
 Controllers são componentes chamados pelo _Dispatcher Servlet_ para executar alguma lógica de negócio. O Spring MVC provê uma variedade de componentes controllers, cada qual para um propósito específico. Todos eles implementam a interface Controller.
 
 ![Componentes Controller](resources/controller_components.png)
-> **Figura 2** - Controller components.
+> **Figura 3** - Controller components.
+
+# 5. ModelAndView
+ModelAndView são objetos retornardos para o _Dispatcher Servlet_ por uma controller. Essa classe é um container que carrega informações da View e da Model. O objeto Model representa algum pedaço de informação que pode ser usado pela View para renderizar para o usuário. 
+
+ 
+
+# 6. View Resolvers
+![View resolvers](resources/view_resolvers.png)
+> **Figura 4** - View resolvers.
 
