@@ -7,11 +7,11 @@ O Spring MVC define os seguintes componentes principais:
 
 # 2. Dispatcher Servlet
 
-O _Dispatcher Servlet__ é representado pela classe org.springframework.web.servlet.DispatcherServlet. Qualquer que seja a requisição do cliente (URL) ele intercepta antes de passar o Objeto de Requisição para a Controller. O arquivo de configuração _Web Configuration_ possui a definição de como o Servlet deve ser invocado para as requisições.
+Qualquer que seja a requisição do cliente (URL) ele intercepta antes de passar o Objeto de Requisição para a Controller. O arquivo de configuração _Web Configuration_ possui a definição de como o Servlet deve ser invocado para as requisições.
 
 Segue um exemplo do arquivo _web.xml_ para invocar o Servlet:
 
-`<?xml version='1.0' encoding='UTF-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
     <web-app version='2.4'>
 
     <servlet>
@@ -27,5 +27,12 @@ Segue um exemplo do arquivo _web.xml_ para invocar o Servlet:
         <url-pattern>*.*</url-pattern>
     </servlet-mapping>
 
-</web-app>`
+</web-app>
+
+# 3. Controllers
+
+Controllers são componentes chamados pelo _Dispatcher Servlet_ para executar alguma lógica de negócio. O Spring MVC provê uma variedade de componentes controllers, cada qual para um propósito específico. Todos eles implementam a interface Controller.
+
+![Componentes Controller](resources/controller_components.png)
+> **Figura 2** - Controller components.
 
