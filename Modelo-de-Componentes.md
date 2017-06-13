@@ -116,10 +116,29 @@ public class BeanNameUrlHandlerMappingConfig {
 
 # 4. Controllers
 
-Controllers são componentes chamados pelo _Dispatcher Servlet_ para executar alguma lógica de negócio. O Spring MVC provê uma variedade de componentes controllers, cada qual para um propósito específico. Todos eles implementam a interface Controller.
+Controllers são componentes chamados pelo _Dispatcher Servlet_ para executar alguma lógica de negócio. O Spring MVC provê uma variedade de componentes controllers, cada qual para um propósito específico. Todos eles implementam a interface Controller. Segue alguns exemplos de componentes controller.
 
 ![Componentes Controller](resources/controller_components.png)
 > **Figura 3** - Controller components.
+
+## 4.1. AbstractController
+
+Todos os componentes do tipo controller herdam de _AbstractController_. O programador pode extender essa classe e implementar a sua própria controller a partir do zero. Isso pode ser feito para simplesmente retornar um recurso para o cliente, sem verificar os parâmetros da requisição.
+
+```Java
+public class ABSController extends AbstractController { 
+  
+ @Override
+protected ModelAndView handleRequestInternal(HttpServletRequest request,
+ HttpServletResponse response) throws Exception {
+
+  String Mess = "Abstract Controller Test"; 
+  ModelAndView modelAndView = new ModelAndView("abscontroller"); //buscar pela view "abscontroller"
+  modelAndView.addObject("message", Mess);//adicionar o valor de Mess ao atributo "message" definido na view
+  return modelAndView;
+  }
+}
+```
 
 # 5. ModelAndView
 ModelAndView são objetos retornardos para o _Dispatcher Servlet_ por uma controller. Essa classe é um container que carrega informações da View e da Model. O objeto Model representa algum pedaço de informação que pode ser usado pela View para renderizar para o usuário. 
