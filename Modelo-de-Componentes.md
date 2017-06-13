@@ -11,6 +11,7 @@ Qualquer que seja a requisição do cliente (URL) ele intercepta antes de passar
 
 Segue um exemplo do arquivo _web.xml_ para invocar o Servlet:
 
+```XML
 <?xml version='1.0' encoding='UTF-8'?>
     <web-app version='2.4'>
 
@@ -28,6 +29,7 @@ Segue um exemplo do arquivo _web.xml_ para invocar o Servlet:
     </servlet-mapping>
 
 </web-app>
+```
 
 # 3. Handler Mappings
 
@@ -36,7 +38,7 @@ Componentes que implementam a interface HandlerMapping são responsáveis por de
 # 3.1. SimpleUrlHandlerMapping
 Esse componente permite um mapeamento direto e declarativo entre objetos bean e URLs ou entre nomes bean e URLs. Segue um exemplo de um mapeamento entre as requisições “/simpleUrlWelcome” e “/*/simpleUrlWelcome” para um bean "welcome".
 
-```
+```Java
 @Configuration
 public class SimpleUrlHandlerMappingConfig {
  
@@ -61,7 +63,7 @@ public class SimpleUrlHandlerMappingConfig {
 
 Na configuração XML:
 
-`
+```XML
 <bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
     <property name="mappings">
         <value>
@@ -71,7 +73,7 @@ Na configuração XML:
     </property>
 </bean>
 <bean id="welcome" class="com.baeldung.WelcomeController" />
-`
+```
 
 
 
