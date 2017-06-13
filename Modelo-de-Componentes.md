@@ -39,5 +39,9 @@ Segue um exemplo do arquivo _web.xml_ para invocar o Servlet:
 Controllers são componentes chamados pelo _Dispatcher Servlet_ para executar alguma lógica de negócio. O Spring MVC provê uma variedade de componentes controllers, cada qual para um propósito específico. Todos eles implementam a interface Controller.
 
 ![Componentes Controller](resources/controller_components.png)
-> **Figura 2** - Controller components.
+> **Figura 3** - Controller components.
+
+# 5. View Resolvers
+![View resolvers](resources/view_resolvers.png)
+> **Figura 4** - View resolvers.
 
