@@ -129,6 +129,9 @@ ModelAndView são objetos retornardos para o _Dispatcher Servlet_ por uma contro
 # 6. View Resolvers
 Geralmente, as controllers retornam para o _DispatcherServlet_ dentro objeto ModelAndView uma string (_Logical View_) representando o objeto real da view (_Physical View Logical_). Esse mapeamento entre o _Logical View_ e o _Physical View Location_ é realizado pelos componentes do tipo _ViewResolver_. Isso posibilita renderizar models no browser sem amarrar a implementação a uma tecnologia de view específica. Alguns dos componentes definidos pelo framework, são explicados a seguir.
 
+![View resolvers](resources/view_resolvers.png)
+> **Figura 4** - View resolvers.
+
 ## 6.1. InternalResourceViewResolver
 Esse componente adiciona as propriedades _prefix_ e _suffix_ à string retornada pela ModelView da controller para retonar a view real.
 
@@ -147,6 +150,5 @@ Esse componente adiciona as propriedades _prefix_ e _suffix_ à string retornada
 
 ## 6.3. XMLViewResolver
 
-![View resolvers](resources/view_resolvers.png)
-> **Figura 4** - View resolvers.
+
 
