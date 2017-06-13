@@ -41,7 +41,12 @@ Controllers são componentes chamados pelo _Dispatcher Servlet_ para executar al
 ![Componentes Controller](resources/controller_components.png)
 > **Figura 3** - Controller components.
 
-# 5. View Resolvers
+# 5. ModelAndView
+ModelAndView são objetos retornardos para o _Dispatcher Servlet_ por uma controller. Essa classe é um container que carrega informações da View e da Model. O objeto Model representa algum pedaço de informação que pode ser usado pela View para renderizar para o usuário. 
+
+ 
+
+# 6. View Resolvers
 ![View resolvers](resources/view_resolvers.png)
 > **Figura 4** - View resolvers.
 
