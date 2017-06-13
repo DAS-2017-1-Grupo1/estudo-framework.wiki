@@ -253,4 +253,11 @@ public ViewResolver internalResourceViewResolver() {
 
 
 # Referências
+* http://www.roseindia.net/spring/internalresourceviewresolver.shtml
+* http://javabeat.net/introduction-to-spring-mvc-web-framework-web-tier/
+* http://www.baeldung.com/spring-handler-mappings
+* http://www.baeldung.com/spring-mvc-view-resolver-tutorial
+* http://docs.spring.io/spring/docs/
+* https://www.mkyong.com/spring-mvc/spring-mvc-multiactioncontroller-example/
+* https://www.mkyong.com/spring-mvc/spring-mvc-parameterizableviewcontroller-example/
 
