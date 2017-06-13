@@ -36,7 +36,7 @@ Componentes que implementam a interface HandlerMapping são responsáveis por de
 # 3.1. SimpleUrlHandlerMapping
 Esse componente permite um mapeamento direto e declarativo entre objetos bean e URLs ou entre nomes bean e URLs. Segue um exemplo de um mapeamento entre as requisições “/simpleUrlWelcome” e “/*/simpleUrlWelcome” para um bean "welcome".
 
-`
+```
 @Configuration
 public class SimpleUrlHandlerMappingConfig {
  
@@ -57,7 +57,7 @@ public class SimpleUrlHandlerMappingConfig {
         return new WelcomeController();
     }
 }
-`
+```
 
 Na configuração XML:
 
