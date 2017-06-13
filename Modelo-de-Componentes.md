@@ -135,6 +135,17 @@ Geralmente, as controllers retornam para o _DispatcherServlet_ dentro objeto Mod
 ## 6.1. InternalResourceViewResolver
 Esse componente adiciona as propriedades _prefix_ e _suffix_ à string retornada pela ModelView da controller para retonar a view real.
 
+```Java
+@Bean
+public ViewResolver internalResourceViewResolver() {
+    InternalResourceViewResolver bean = new InternalResourceViewResolver();
+    bean.setViewClass(JstlView.class);
+    bean.setPrefix("/WEB-INF/view/");
+    bean.setSuffix(".jsp");
+    return bean;
+}
+```
+
 ```XML
 <bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver" >
     <property name="prefix">
