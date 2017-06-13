@@ -248,7 +248,22 @@ public ViewResolver internalResourceViewResolver() {
 ```
 
 ## 6.2. ResourceBundleViewResolver
+Por padrão, o componente _ResourceBundleViewResolver_ carrega as _view beans_ do arquivo _views.properties_ localizado na raíz do classpath do projeto. Essa localização pode ser sobrescrita  através da propriedade _basename_.
 
+```XML
+<bean class="org.springframework.web.servlet.view.ResourceBundleViewResolver">
+    <property name="basename" value="spring-views" />
+</bean>
+```
+_Arquivo de configuração do projeto_
+
+```
+WelcomePage.(class)=org.springframework.web.servlet.view.JstlView
+WelcomePage.url=/WEB-INF/pages/WelcomePage.jsp
+```
+_spring-views.properties_
+
+Quando um view name _WelcomePage_ é retornado pela controller, o _ResourceBundleViewResolver_ encontra uma chave que começa com _WelcomePage_ no arquivo _spring-views.properties_ e retorna a URL da view correspondente para o _DispatcherServlet_.
 
 ## 6.3. XMLViewResolver
 O componente XMLViewResolver é usado para resolver o _view name_ com base nas _view beans_ no arquivo XML.
