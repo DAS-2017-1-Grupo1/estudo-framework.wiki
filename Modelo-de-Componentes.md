@@ -33,7 +33,7 @@ Segue um exemplo do arquivo _web.xml_ para invocar o Servlet:
 
 # 3. Handler Mappings
 
-Componentes que implementam a interface HandlerMapping são responsáveis por definir um mapeamento entre as requisições e os objetos _handler_. A interface pode ser implementada por desenvolvedores para prover estratégias de mapeamento customizadas. Alguns dos componentes definidos pelo framework, são descritos a seguir
+Componentes que implementam a interface HandlerMapping são responsáveis por definir um mapeamento entre as requisições do cliente e os objetos _handler_. Esse objetos, por sua vez, redirecionam para uma controller. A interface pode ser implementada por desenvolvedores para prover estratégias de mapeamento customizadas. Alguns dos componentes definidos pelo framework, são descritos a seguir.
 
 # 3.1. SimpleUrlHandlerMapping
 Esse componente permite um mapeamento direto e declarativo entre objetos bean e URLs ou entre nomes bean e URLs. Segue um exemplo de um mapeamento entre as requisições “/simpleUrlWelcome” e “/*/simpleUrlWelcome” para um bean "welcome".
@@ -74,6 +74,8 @@ Na configuração XML:
 </bean>
 <bean id="welcome" class="com.baeldung.WelcomeController" />
 ```
+
+
 
 
 
