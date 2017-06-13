@@ -247,9 +247,29 @@ public ViewResolver internalResourceViewResolver() {
 </bean> 
 ```
 
-## 6.2. ResourceBundleViewRsolver
+## 6.2. ResourceBundleViewResolver
+
 
 ## 6.3. XMLViewResolver
+O componente XMLViewResolver é usado para resolver o _view name_ com base nas _view beans_ no arquivo XML.
+
+```XML
+<bean class="org.springframework.web.servlet.view.XmlViewResolver">
+    <property name="location">
+        <value>/WEB-INF/spring-views.xml</value>
+    </property>
+</bean>
+```
+_Arquivo de configuração do projeto_
+
+```XML
+<bean id="WelcomePage" class="org.springframework.web.servlet.view.JstlView">
+    <property name="url" value="/WEB-INF/pages/WelcomePage.jsp" />
+</bean>
+```
+_spring-views.xml_
+
+Quando um nome view _WelcomePage_ é retornado pela controller, o _XmlViewResolver_ irá econtrar um bean com id _WelcomePage_ no arquivo _spring-views.xml_ e retornar a URL da view correspondente _/WEB-INF/pages/WelcomPage.jsp_ para o _DispatcherServlet_.
 
 
 # Referências
