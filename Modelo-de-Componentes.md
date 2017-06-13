@@ -74,6 +74,43 @@ Na configuração XML:
 </bean>
 <bean id="welcome" class="com.baeldung.WelcomeController" />
 ```
+Uma alternativa relação ao XML seria:
+
+```XML
+<bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+    <property name="mappings">
+        <props>
+            <prop key="/simpleUrlWelcome">welcome</prop>
+            <prop key="/*/simpleUrlWelcome">welcome</prop>
+        </props>
+    </property>
+</bean>
+```
+
+# 3.2. BeanNameUrlHandlerMapping
+
+Esse componente é a implementação default do HandlerMapping. Ele mapeia URLs requisitadas para beans com o mesmo nome. Por exemplo, um URL "/foo" é mapeado para um bean chamado "/foo". Segue um exemplo com uma URL "/beanNameUrl":
+
+```Java
+@Configuration
+public class BeanNameUrlHandlerMappingConfig {
+    @Bean
+    BeanNameUrlHandlerMapping beanNameUrlHandlerMapping() {
+        return new BeanNameUrlHandlerMapping();
+    }
+ 
+    @Bean("/beanNameUrl")
+    public WelcomeController welcome() {
+        return new WelcomeController();
+    }
+}
+```
+
+```XML
+<bean class="org.springframework.web.servlet.handler.BeanNameUrlHandlerMapping" />
+<bean name="/beanNameUrl" class="com.baeldung.WelcomeController" />
+```
+
 
 
 
