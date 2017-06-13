@@ -140,6 +140,32 @@ protected ModelAndView handleRequestInternal(HttpServletRequest request,
 }
 ```
 
+## 4.2. ParameterizableViewController
+Essa controller não requer o uso de uma classe, enviando uma requisição diretamente para uma view. Basta declarar um bean _ParameterizableViewController_ e especificar o nome da view através da propriedade _viewName_.
+
+```XML
+<bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+    <property name="mappings">
+        <props>
+            <prop key="/welcome.htm">welcomeController</prop>
+        </props>
+    </property>
+</bean>
+
+<bean name="welcomeController" class="org.springframework.web.servlet.mvc.ParameterizableViewController">
+    <property name="viewName" value="WelcomePage" />
+</bean>
+
+<bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver" >
+    <property name="prefix">
+        <value>/WEB-INF/pages/</value>
+    </property>
+    <property name="suffix">
+        <value>.jsp</value>
+    </property>
+</bean>
+```
+
 # 5. ModelAndView
 ModelAndView são objetos retornardos para o _Dispatcher Servlet_ por uma controller. Essa classe é um container que carrega informações da View e da Model. O objeto Model representa algum pedaço de informação que pode ser usado pela View para renderizar para o usuário. 
 
