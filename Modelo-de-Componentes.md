@@ -30,6 +30,50 @@ Segue um exemplo do arquivo _web.xml_ para invocar o Servlet:
 </web-app>
 
 # 3. Handler Mappings
+
+Componentes que implementam a interface HandlerMapping são responsáveis por definir um mapeamento entre as requisições e os objetos _handler_. A interface pode ser implementada por desenvolvedores para prover estratégias de mapeamento customizadas. Alguns dos componentes definidos pelo framework, são descritos a seguir
+
+# 3.1. SimpleUrlHandlerMapping
+Esse componente permite um mapeamento direto e declarativo entre objetos bean e URLs ou entre nomes bean e URLs. Segue um exemplo de um mapeamento entre as requisições “/simpleUrlWelcome” e “/*/simpleUrlWelcome” para um bean "welcome".
+
+`
+@Configuration
+public class SimpleUrlHandlerMappingConfig {
+ 
+    @Bean
+    public SimpleUrlHandlerMapping simpleUrlHandlerMapping() {
+        SimpleUrlHandlerMapping simpleUrlHandlerMapping
+          = new SimpleUrlHandlerMapping();
+         
+        Map<String, Object> urlMap = new HashMap<>();
+        urlMap.put("/simpleUrlWelcome", welcome());
+        simpleUrlHandlerMapping.setUrlMap(urlMap);
+         
+        return simpleUrlHandlerMapping;
+    }
+ 
+    @Bean
+    public WelcomeController welcome() {
+        return new WelcomeController();
+    }
+}
+`
+
+Na configuração XML:
+
+`<bean class="org.springframework.web.servlet.handler.SimpleUrlHandlerMapping">
+    <property name="mappings">
+        <value>
+            /simpleUrlWelcome=welcome
+            /*/simpleUrlWelcome=welcome
+        </value>
+    </property>
+</bean>
+<bean id="welcome" class="com.baeldung.WelcomeController" />`
+
+
+
+
 ![Handler Mappings](resources/handler_mappings.png)
 > **Figura 2** - Handler Mappings.
 
