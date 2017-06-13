@@ -76,10 +76,31 @@ Todos os módulos descritos anteriormente são definidos pela `WebApplicationCon
 ![Contexto raíz único no Spring Web MVC Framework](resources/spring_webmvc_rootcontexthierarchy.png)
 > **Figura 4** - Contexto raíz único no Spring *Web* MVC *Framework*.
 
-### 2.2.1. *Frozen-Spots*
+### 2.2.1. _Frozen_-_Spots_ e _Hot_-_Spots_
 
-> Rufino
+Segundo Buschmann et al. (1996), Pree (1995) e Pinto (2000) um _framework_ é definido como um software parcialmente completo projetado para ser instanciado. Tendo em vista o conceito apresentado todo _framework_ é composto por uma série de abstrações que visam estabelecer de forma bem definida uma espécie de configuração padrão para atender de forma genérica um problema específico.
 
-### 2.2.2. *Hot-Spots*
+Tais configurações padrões podem ser chamadas de _Frozen-Spots_, pois são módulos de código já implementados pelo _framework_ que garantem a arquitetura e que não podem ser alterados pelo desenvolvedor.
 
-> Rufino
+Por outro lado, como um framework é um software genérico, mesmo que para um problema específico, este deve possuir uma forma de extensão para atender as necessidades do desenvolvedor, estes pontos de extensão são chamados _Hot-Spots_ e permitem que o desenvolvedor implemente um comportamente específico em determinadas parte do _framework_.
+
+A imagem abaixo apresenta os Hot-Spots e Frozen-Spots do Spring Web MVC Framework:
+
+![Frozen-Spots e Hot-Spots do Spring Web MVC Framework](http://terasolunaorg.github.io/guideline/1.0.1.RELEASE/en/_images/RequestLifecycle.png)
+> **Figura 5** - _Frozen_-_Spots_ e _Hot_-_Spots_ do Spring Web MVC Framework
+
+### 2.2.1.1 *Frozen-Spots*
+
+* Dispatcher Servlet
+* Handler Mapping
+* Handler Adapter
+* View Resolver
+* Model
+* Database
+
+### 2.2.1.2 *Hot-Spots*
+
+* Controller
+* view name
+* Service
+* Repository

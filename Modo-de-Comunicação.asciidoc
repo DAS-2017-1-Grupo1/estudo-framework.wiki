@@ -1,0 +1,38 @@
+= Modo de Comunicação
+
+== Spring Integration
+
+No framework Spring existe um módulo chamado "Spring Integration" na qual faz integração entre sistemas. O Spring Integration usa paradigma de mensagem, ou paradigma orientado a serviço, uma arquitetura centrada em mensagem.
+
+No módulo Spring Integration, uma Mensagem é uma cápsula genérica para qualquer objeto Java combinado com metadados usados ​​pela estrutura enquanto manipula esse objeto.
+
+image::https://image.ibb.co/e88YtF/message.jpg[Message Structure]
+
+=== Meios de comunicação
+image::https://image.ibb.co/mJq2na/messagechanel.jpg[Message Channe]
+==== Implementação nos padrão das maioria das empresas
+
+* Endpoint
+* Channel (Point-to-point and Publish/Subscribe)
+* Aggregator
+* Filter
+* Transformer
+* Control Bus
+
+==== Integrações com sistemas externos
+* ReST/HTTP
+* FTP/SFTP
+* Twitter
+* WebServices (SOAP and ReST)
+* TCP/UDP
+* JMS
+* RabbitMQ
+* Email
+
+==== Framework extensível por suporte JMX
+
+* Exposing framework components as MBeans
+* Adapters to obtain attributes from MBeans, invoke operations, send/receive notifications
+
+== Referências
+* http://docs.spring.io/spring-integration/reference/html/overview.html
