@@ -1,5 +1,42 @@
 = Modo de Comunicação
 
+== Spring CLI
+
+O Spring CLI é uma interface de _command line_ na qual poderá rodar os comandos do spring. Comandos que podem ser usado para criar, rodar e testar uma Aplicação Spring. A aplicação Spring CLI juntamente com poucas linhas escritas em groovy pode se executar uma aplicação.
+
+Algumas _features_ do Spring Boot são: 
+* Com Spring CLI, usando groovy na aplicação não é necessário prover dependências JAR, a aplicação já consegue configurar as dependências JAR por si só.
+* Não é necessário o uso de _build tools_ . As dependências(JAR) são resolvidas automaticamente por Maven ou Gradle.
+* Se caso você usar uma _annotation_ do Spring ele irá conseguir fazer _download_ do JAR automaticamente.
+* Não é necessário criar o método main() quando se utiliza o Spring CLI, isso já é provido automaticamente. 
+
+== Comandos
+
+* Para iniciar um projeto:
+[source,bash]
+----
+$ spring init
+----
+* Você consegue rodar aplicação apenas com o comando:
+[source,bash]
+----
+$ spring run
+----
+* Você consegue testar aplicação apenas com o comando:
+[source,bash]
+----
+$ spring test
+----
+* Você consegue empacotar, em formato JAR, a aplicação spring utilizando o comando:
+[source,bash]
+----
+ $ spring jar 
+----
+
+== Beans para o Spring Core
+
+== Notations
+
 == Spring Integration
 
 No framework Spring existe um módulo chamado "Spring Integration" na qual faz integração entre sistemas. O Spring Integration usa paradigma de mensagem, ou paradigma orientado a serviço, uma arquitetura centrada em mensagem.
@@ -29,10 +66,7 @@ image::https://image.ibb.co/mJq2na/messagechanel.jpg[Message Channe]
 * RabbitMQ
 * Email
 
-==== Framework extensível por suporte JMX
-
-* Exposing framework components as MBeans
-* Adapters to obtain attributes from MBeans, invoke operations, send/receive notifications
 
 == Referências
 * http://docs.spring.io/spring-integration/reference/html/overview.html
+* http://www.concretepage.com/spring-boot/spring-boot-cli-example
