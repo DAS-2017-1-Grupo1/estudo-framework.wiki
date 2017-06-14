@@ -5,29 +5,33 @@
 O Spring CLI é uma interface de _command line_ na qual poderá rodar os comandos do spring. Comandos que podem ser usado para criar, rodar e testar uma Aplicação Spring. A aplicação Spring CLI juntamente com poucas linhas escritas em groovy pode se executar uma aplicação.
 
 Algumas _features_ do Spring Boot são: 
+
 * Com Spring CLI, usando groovy na aplicação não é necessário prover dependências JAR, a aplicação já consegue configurar as dependências JAR por si só.
+
 * Não é necessário o uso de _build tools_ . As dependências(JAR) são resolvidas automaticamente por Maven ou Gradle.
+
 * Se caso você usar uma _annotation_ do Spring ele irá conseguir fazer _download_ do JAR automaticamente.
+
 * Não é necessário criar o método main() quando se utiliza o Spring CLI, isso já é provido automaticamente. 
 
-== Comandos
+=== Comandos
 
 * Para iniciar um projeto:
 [source,bash]
 ----
 $ spring init
 ----
-* Você consegue rodar aplicação apenas com o comando:
+* Para rodar aplicação apenas com o comando:
 [source,bash]
 ----
 $ spring run
 ----
-* Você consegue testar aplicação apenas com o comando:
+*Para testar aplicação apenas com o comando:
 [source,bash]
 ----
 $ spring test
 ----
-* Você consegue empacotar, em formato JAR, a aplicação spring utilizando o comando:
+* Para empacotar, em formato JAR, a aplicação spring utilizando o comando:
 [source,bash]
 ----
  $ spring jar 
