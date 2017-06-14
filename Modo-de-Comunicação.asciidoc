@@ -26,7 +26,7 @@ $ spring init
 ----
 $ spring run
 ----
-*Para testar aplicação apenas com o comando:
+* Para testar aplicação apenas com o comando:
 [source,bash]
 ----
 $ spring test
@@ -39,7 +39,7 @@ $ spring test
 
 == Beans para o Spring Core
 
-== Notations
+== Annotations
 
 == Spring Integration
 
