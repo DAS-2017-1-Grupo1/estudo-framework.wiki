@@ -295,4 +295,5 @@ Quando um nome view _WelcomePage_ é retornado pela controller, o _XmlViewResolv
 * http://docs.spring.io/spring/docs/
 * https://www.mkyong.com/spring-mvc/spring-mvc-multiactioncontroller-example/
 * https://www.mkyong.com/spring-mvc/spring-mvc-parameterizableviewcontroller-example/
+* https://www.mkyong.com/spring-mvc/spring-mvc-resourcebundleviewresolver-example/
 
